@@ -147,6 +147,7 @@
 
         const formular = document.getElementById('nastaveni');
         const pocet = doument.getElementById('pocet');
+        console.log(pocet);
 
         // ===== 2) STAV HRY =====
 
@@ -166,14 +167,19 @@
     balonek.style.backgroundColor = `hsl(${nahodne(0, 359)} 80% 55%)`;
     plocha.appendChild(balonek);                        // vložit do stránky
 
-    function startHry() {
+    function startHry(udalost) {
+        udalost.preventDefault();
+        
+        for (let i = 0; i <Number(pocet.value); i++) {
+            vytvorBalonek();
+        }
 
     }
 }
 
 
         // ===== 4) UDÁLOSTI (klik, odeslání formuláře) =====
-        formular.addEVentListener('submit', start hry)
+        formular.addEEventListener('submit', startHry)
 
 
 
